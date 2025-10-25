@@ -1,0 +1,21 @@
+return {
+  -- VimTeX for LaTeX support
+  {
+    "lervag/vimtex",
+    ft = { "tex" },
+    init = function()
+      vim.g.vimtex_view_method = "zathura"
+      vim.g.vimtex_compiler_method = "latexmk"
+    end,
+  },
+
+  -- Texlab LSP for LaTeX
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        texlab = {}, -- default config is enough
+      },
+    },
+  },
+}
